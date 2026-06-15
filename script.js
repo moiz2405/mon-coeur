@@ -35,11 +35,15 @@
             this.voiceIntro.currentTime = 0;
         }
 
-        playSoundtrack(src) {
+        playSoundtrack(src, existingAudio) {
             this.stopSoundtrack();
-            const audio = new Audio(src);
-            audio.preload = 'auto';
-            audio.play().catch(() => {});
+            const audio = existingAudio || new Audio(src);
+            if (existingAudio) {
+                audio.volume = 1.0;
+            } else {
+                audio.preload = 'auto';
+                audio.play().catch(() => {});
+            }
             this.soundtrack = audio;
             return audio;
         }
@@ -206,8 +210,9 @@
                 if (!songSrc) return;
 
                 // Transition preview to permanent soundtrack
-                audioManager.stopPreview();
-                audioManager.playSoundtrack(songSrc);
+                const previewAudio = audioManager.previewAudio;
+                audioManager.previewAudio = null;
+                audioManager.playSoundtrack(songSrc, previewAudio);
 
                 // Disable all buttons
                 chooseBtns.forEach(b => {
