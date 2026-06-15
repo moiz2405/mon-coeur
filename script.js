@@ -362,6 +362,8 @@
             if (lineIndex >= letterLines.length) {
                 setTimeout(() => {
                     signature.classList.add('visible');
+                    const sigPic = document.querySelector('.signature-pic');
+                    if (sigPic) sigPic.classList.add('visible');
                     typewriterDone = true;
                 }, 500);
                 return;
@@ -486,6 +488,8 @@
             const signature = document.getElementById('signature');
             letterText.innerHTML = '';
             signature.classList.remove('visible');
+            const sigPic = document.querySelector('.signature-pic');
+            if (sigPic) sigPic.classList.remove('visible');
 
             // Reset visibility
             document.querySelectorAll('.chapter-card, .letter-card, .ending-content').forEach(el => {
