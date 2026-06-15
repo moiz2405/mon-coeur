@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mon Cœur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="scroll-locked">
+
+    <!-- Hidden audio elements -->
+    <audio id="voice-intro" src="voice/intro.mp3" preload="auto"></audio>
+
+    <!-- Grain texture overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Floating background -->
+    <div class="floating-bg" aria-hidden="true">
+        <span class="bg-heart" style="--left:8%;--size:16px;--delay:0s">♡</span>
+        <span class="bg-heart" style="--left:72%;--size:12px;--delay:3s">♡</span>
+        <span class="bg-heart" style="--left:45%;--size:18px;--delay:7s">♡</span>
+        <span class="bg-sparkle" style="--left:22%;--size:10px;--delay:1s">✦</span>
+        <span class="bg-sparkle" style="--left:58%;--size:8px;--delay:5s">✦</span>
+        <span class="bg-sparkle" style="--left:85%;--size:11px;--delay:9s">✦</span>
+    </div>
+
+    <!-- ============================================
+         INTRO
+         ============================================ -->
+    <section id="intro" class="section intro">
+        <div class="intro-content">
+            <h1 class="intro-title">
+                <span class="title-line">Happy 19th Birthday</span>
+                <span class="title-line">Mon Cœur <span class="heart-emoji">🤍</span></span>
+            </h1>
+            <p class="intro-body">I made something from my heart for my heart.</p>
+            <button class="begin-btn" id="begin-btn">
+                <span>What's in my heart</span>
+                <span class="begin-heart">♡</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PICK OUR SONG
+         ============================================ -->
+    <div class="song-picker" id="song-picker">
+        <div class="picker-header">
+            <h2 class="picker-title">Pick Our Song</h2>
+            <p class="picker-subtitle">Before I show you the rest of this, pick our song.</p>
+        </div>
+        <div class="carousel-wrapper">
+            <button class="carousel-arrow arrow-left" id="arrow-left" aria-label="Previous song">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="carousel-viewport" id="carousel-viewport">
+                <div class="carousel-card active" data-song="songs/Matthew_Ifield_-_I_Think_They_Call_This_Love_-_Cover_(mp3.pm).mp3">
+                    <div class="card-artwork" style="background:linear-gradient(135deg,#e8b4b8,#d4a0a0)"></div>
+                    <div class="card-number">01</div>
+                    <h3 class="card-title">I Think They Call This Love</h3>
+                    <p class="card-artist">Matthew Ifield</p>
+                    <p class="card-caption">If our story had a soundtrack,<br>I think it'd sound like this.</p>
+                    <button class="choose-btn">Choose ♡</button>
+                </div>
+                <div class="carousel-card" data-song="songs/Golden Hour (PenduJatt.Com.Se).mp3">
+                    <div class="card-artwork" style="background:linear-gradient(135deg,#d4a574,#c4956a)"></div>
+                    <div class="card-number">02</div>
+                    <h3 class="card-title">Golden Hour</h3>
+                    <p class="card-artist">JVKE</p>
+                    <p class="card-caption">For all the ordinary moments<br>that somehow became my favourite ones.</p>
+                    <button class="choose-btn">Choose ♡</button>
+                </div>
+                <div class="carousel-card" data-song="songs/Elvis_Presly_-_I_Can_t_Help_Falling_In_Love_With_You_(mp3.pm).mp3">
+                    <div class="card-artwork" style="background:linear-gradient(135deg,#2d3a6e,#1a2744)"></div>
+                    <div class="card-number">03</div>
+                    <h3 class="card-title">Can't Help Falling In Love</h3>
+                    <p class="card-artist">Elvis Presley</p>
+                    <p class="card-caption">Some things don't need explaining.<br>They just happen.</p>
+                    <button class="choose-btn">Choose ♡</button>
+                </div>
+                <div class="carousel-card" data-song="songs/Frank_Sinatra_-_Fly_Me_To_The_Moon_SF_(mp3.pm).mp3">
+                    <div class="card-artwork" style="background:linear-gradient(135deg,#3b2d5c,#1e1840)"></div>
+                    <div class="card-number">04</div>
+                    <h3 class="card-title">Fly Me To The Moon</h3>
+                    <p class="card-artist">Frank Sinatra</p>
+                    <p class="card-caption">For every universe,<br>I'd still find my way back to you.</p>
+                    <button class="choose-btn">Choose ♡</button>
+                </div>
+            </div>
+            <button class="carousel-arrow arrow-right" id="arrow-right" aria-label="Next song">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+        <div class="carousel-counter" id="carousel-counter">1 / 4</div>
+    </div>
+
+    <!-- ============================================
+         QUOTE OVERLAY
+         ============================================ -->
+    <div class="quote-overlay" id="quote-overlay">
+        <div class="quote-text">
+            <p>You came into my life</p>
+            <p>when I least expected it,</p>
+            <p>&nbsp;</p>
+            <p>and I'm glad you did.</p>
+            <p>I've never wanted it any other way.</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         CONTENT WRAPPER
+         ============================================ -->
+    <div class="content-wrapper" id="content-wrapper">
+
+        <!-- CHAPTER ONE -->
+        <section id="chapter-1" class="section chapter">
+            <div class="chapter-card">
+                <div class="chapter-label">Chapter One</div>
+                <h2 class="chapter-subtitle">The beginning.</h2>
+                <div class="photo-frame">
+                    <img src="pics/1.jpeg" alt="" class="chapter-photo" loading="lazy">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-message">
+                        <p>I still remember how nervous I was.</p>
+                        <p>I kept delaying asking you that one question,<br>trying to find excuses not to.</p>
+                        <p>But I'm really glad I finally did.</p>
+                        <p>Because I had no idea that one small moment<br>would lead me to you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER TWO -->
+        <section id="chapter-2" class="section chapter">
+            <div class="chapter-card">
+                <div class="chapter-label">Chapter Two</div>
+                <h2 class="chapter-subtitle">The click.</h2>
+                <div class="photo-frame">
+                    <img src="pics/2.jpeg" alt="" class="chapter-photo" loading="lazy">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-message">
+                        <p>Talking to you just felt so easy.</p>
+                        <p>I got too comfortable too soon,<br>wanted to tell you everything</p>
+                        <p>and wanted you to tell me everything.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER THREE -->
+        <section id="chapter-3" class="section chapter">
+            <div class="chapter-card">
+                <div class="chapter-label">Chapter Three</div>
+                <h2 class="chapter-subtitle">The little things.</h2>
+                <div class="photo-frame">
+                    <img src="pics/3.jpeg" alt="" class="chapter-photo" loading="lazy">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-message">
+                        <p>Thank you for being there on the days<br>when my overthinking gets to my head.</p>
+                        <p>For caring about me all the time.</p>
+                        <p>For the random reels,<br>food pictures,<br>selfies,<br>late night talks,<br>and all the tiny moments in between.</p>
+                        <p>I don't think you realise<br>how much they mean to me.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER FOUR -->
+        <section id="chapter-4" class="section chapter">
+            <div class="chapter-card">
+                <div class="chapter-label">Chapter Four</div>
+                <h2 class="chapter-subtitle">The choice.</h2>
+                <div class="photo-frame">
+                    <img src="pics/4.jpeg" alt="" class="chapter-photo" loading="lazy">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-message">
+                        <p>I know life hasn't always been easy on you.</p>
+                        <p>So if I can make you smile a little more,<br>make your days a little lighter,<br>or be there when things get hard,</p>
+                        <p>that's all I really want.</p>
+                        <p>Because loving you has never felt difficult.</p>
+                        <p>Choosing you is the easiest thing I've ever done.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIRTHDAY LETTER -->
+        <section id="letter" class="section letter">
+            <div class="letter-card">
+                <div class="letter-stamp" aria-hidden="true">♡</div>
+                <div class="letter-content">
+                    <div class="letter-text" id="letter-text"></div>
+                    <div class="signature" id="signature">— Moiz</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENDING -->
+        <section id="ending" class="section ending">
+            <div class="polaroid-container" id="polaroid-container" aria-hidden="true"></div>
+            <div class="ending-content">
+                <div class="ending-icon" aria-hidden="true">♡</div>
+                <p class="ending-message">
+                    If I had one wish today,<br>it wouldn't be for more time.<br><br>
+                    It would simply be that every year,<br>I still get to celebrate you.<br><br>
+                    <span class="ending-close">Happy 19th Birthday.<br><span class="ending-signature">Love, Moiz.</span></span>
+                </p>
+                <button class="replay-btn" id="replay-btn">
+                    <span>♡</span>
+                    <span>Replay Our Story</span>
+                    <span>♡</span>
+                </button>
+            </div>
+        </section>
+
+    </div><!-- .content-wrapper -->
+
+    <!-- ============================================
+         EASTER EGG - Moon Icon
+         ============================================ -->
+    <div class="moon-icon" id="moon-icon" aria-label="Hidden message" title="🌙">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/>
+        </svg>
+    </div>
+
+    <!-- ============================================
+         EASTER EGG - Modal
+         ============================================ -->
+    <div class="easter-egg-overlay" id="easter-egg-overlay" aria-hidden="true">
+        <div class="easter-egg-modal">
+            <button class="modal-close-btn" id="modal-close" aria-label="Close">♡</button>
+            <div class="easter-egg-content">
+                <p>P.S.</p>
+                <p>Who would've thought one random queue,</p>
+                <p>one awkward question,</p>
+                <p>and a very nervous guy</p>
+                <p>would lead me here?</p>
+                <p>&nbsp;</p>
+                <p>I'm really glad I queued that day.</p>
+                <p>&nbsp;</p>
+                <p>Happy Birthday, Mon Cœur. <span style="font-size:0.9em">🌙</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
