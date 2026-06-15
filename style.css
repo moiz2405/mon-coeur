@@ -740,11 +740,34 @@ button {
     }
 }
 
+.signature-pic {
+    text-align: right;
+    margin-top: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.8s ease 0.3s;
+}
+
+.signature-pic img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-light);
+    display: inline-block;
+}
+
+.signature.visible ~ .signature-pic,
+.signature-pic.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .signature {
     font-family: var(--font-signature);
     font-size: 2rem;
     color: var(--primary-text);
-    margin-top: 28px;
+    margin-top: 12px;
     text-align: right;
     opacity: 0;
     transform: translateY(10px);
